@@ -1,5 +1,5 @@
 # netwave-kcore-cheker
-Внимание!Скрипт написан для проверки уявзимостей в мирных целях. 
+# Внимание!Скрипт написан для проверки уявзимостей в мирных целях. 
 Автор не несет ответственности за использование скрипта в вредоносных целях.
 
 
@@ -12,22 +12,27 @@
 
 Один хост
 
+```bash
 nmap -p 80 --script ./scan-netwave.nse 192.168.1.10
 
 Диапазон IP 
 
+```bash
 nmap -p 80 --script ./scan-netwave.nse 192.168.1.1-254
 
 CIDR (подсеть)
 
+```bash
 nmap -p 80 --script ./scan-netwave.nse 192.168.1.0/24
 
 Несколько подсетей и портов (часто Netwave слушает 80 и 8080)
 
+```bash
 nmap -p 80,8080 --script ./scan-netwave.nse 192.168.1.0/24 10.0.0.0/24
 
 Список хостов из файла
 
+```bash
 nmap -p 80 --script ./scan-netwave.nse -iL targets.txt
 
 где targets.txt может содержать строки вида
@@ -40,6 +45,7 @@ nmap -p 80 --script ./scan-netwave.nse -iL targets.txt
 
 Тайминги. Для сотен хостов используйте -T4 (агрессивный) и ограничение параллелизма:
 
+```bash
 nmap -p 80 -T4 --min-rate 500 --max-retries 2 \
      --script ./scan-netwave.nse 192.168.1.0/24
      
@@ -47,17 +53,20 @@ nmap -p 80 -T4 --min-rate 500 --max-retries 2 \
 
 Только «живые» хосты. Чтобы не тратить время на неотвечающие адреса:
 
+```bash
 nmap -p 80 -T4 --open --script ./scan-netwave.nse 192.168.1.0/24
 
 Флаг --open покажет только хосты с открытым портом.
 
 Сохранение результатов для больших диапазонов
 
+```bash
 nmap -p 80 -T4 --open --script ./scan-netwave.nse  \
      192.168.1.0/24 -oX netwave_scan.xml -oN netwave_scan.txt
      
 Затем можно быстро отфильтровать уязвимые
 
+```bash
 grep -B2 "УЯЗВИМО" netwave_scan.txt
 
 3. Альтернатива: массовое сканирование вне Nmap
@@ -66,8 +75,10 @@ grep -B2 "УЯЗВИМО" netwave_scan.txt
 
 Сначала быстро найти открытые 80/8080 через masscan
 
+```bash
 masscan 192.168.0.0/16 -p80,8080 --rate 10000 -oL open.txt
 
 Затем прогнать Nmap-скрипт только по найденным IP
 
+```bash
 nmap -p 80,8080 --script ./scan-netwave.nse -iL open.txt
